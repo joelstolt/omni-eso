@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Strategy Report — omniwaygroup.se</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0a0f; --bg-card: rgba(255,255,255,0.03); --bg-card-hover: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.15);
+    --text: #e8e8ed; --text-secondary: #8b8b9e; --text-muted: #5a5a6e;
+    --accent: #6366f1; --accent-glow: rgba(99,102,241,0.3);
+    --green: #22c55e; --green-bg: rgba(34,197,94,0.12); --green-border: rgba(34,197,94,0.25);
+    --yellow: #eab308; --yellow-bg: rgba(234,179,8,0.12); --yellow-border: rgba(234,179,8,0.25);
+    --red: #ef4444; --red-bg: rgba(239,68,68,0.12); --red-border: rgba(239,68,68,0.25);
+    --blue: #3b82f6; --blue-bg: rgba(59,130,246,0.12);
+    --orange: #f97316; --orange-bg: rgba(249,115,22,0.12); --orange-border: rgba(249,115,22,0.25);
+    --purple: #a78bfa; --purple-bg: rgba(167,139,250,0.08); --purple-border: rgba(167,139,250,0.15);
+    --radius: 16px; --radius-sm: 10px; --radius-xs: 6px;
+  }
+  ::selection { background: var(--accent); color: white; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.04) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(59,130,246,0.03) 0%, transparent 50%); z-index: -1; animation: ambientDrift 20s ease-in-out infinite; }
+  @keyframes ambientDrift { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-2%, 1%); } 66% { transform: translate(1%, -1%); } }
+  ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .header { padding: 40px 0 0; text-align: center; }
+  .header-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 100px; font-size: 12px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; }
+  .header-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px var(--orange); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .header h1 { font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; line-height: 1.15; margin-bottom: 12px; background: linear-gradient(135deg, #fff 0%, #a5a5c0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header .subtitle { font-size: 16px; color: var(--text-secondary); margin-bottom: 32px; }
+  .score-section { display: flex; align-items: center; gap: 48px; margin-bottom: 40px; padding: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); backdrop-filter: blur(20px); }
+  .score-circle-wrap { position: relative; flex-shrink: 0; }
+  .score-circle { width: 180px; height: 180px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; position: relative; }
+  .score-circle svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .score-circle svg circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+  .score-circle svg .bg-ring { stroke: rgba(255,255,255,0.06); }
+  .score-circle svg .progress-ring { stroke: var(--orange); stroke-dasharray: 502; stroke-dashoffset: 271; filter: drop-shadow(0 0 6px rgba(249,115,22,0.4)); transition: stroke-dashoffset 1.5s ease-out; }
+  .score-number { font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; line-height: 1; color: white; position: relative; z-index: 1; }
+  .score-grade { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 1; margin-top: 2px; }
+  .score-label { font-size: 13px; color: var(--text-secondary); font-weight: 500; position: relative; z-index: 1; margin-top: 4px; }
+  .score-details { flex: 1; }
+  .score-details h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .score-details p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+  .sub-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+  .sub-score { padding: 14px 16px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .sub-score-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; }
+  .sub-score-value { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; }
+  .sub-score-bar { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.06); margin-top: 8px; overflow: hidden; }
+  .sub-score-bar-fill { height: 100%; border-radius: 2px; transition: width 1s ease-out; }
+  .tabs { position: sticky; top: 0; z-index: 100; background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .tabs-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+  .tabs-inner::-webkit-scrollbar { display: none; }
+  .tab-btn { padding: 16px 24px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--text-muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+  .tab-btn:hover { color: var(--text-secondary); }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tab-btn .tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 100px; font-size: 11px; font-weight: 600; margin-left: 8px; color: var(--text-secondary); }
+  .tab-btn.active .tab-count { background: var(--accent); border-color: var(--accent); color: white; }
+  .tab-content { display: none; padding: 40px 0 80px; }
+  .tab-content.active { display: block; }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .section-subtitle { color: var(--text-secondary); font-size: 15px; margin-bottom: 24px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .stat-card { padding: 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; transition: border-color 0.2s; }
+  .stat-card:hover { border-color: var(--border-hover); }
+  .stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .stat-label { font-size: 13px; color: var(--text-secondary); }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 16px; transition: border-color 0.2s; }
+  .card:hover { border-color: var(--border-hover); }
+  .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; }
+  .badge-critical { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .badge-high { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange-border); }
+  .badge-medium { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+  .badge-low { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .badge-pass { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .badge-warning { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+  .badge-fail { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .finding { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.04); display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; }
+  .finding:last-child { border-bottom: none; }
+  .finding-status { width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; }
+  .finding-status.pass { background: var(--green); box-shadow: 0 0 6px rgba(34,197,94,0.4); }
+  .finding-status.warning { background: var(--yellow); box-shadow: 0 0 6px rgba(234,179,8,0.4); }
+  .finding-status.fail { background: var(--red); box-shadow: 0 0 6px rgba(239,68,68,0.4); }
+  .finding-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .finding-content p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .finding-rec { margin-top: 8px; padding: 10px 14px; background: rgba(99,102,241,0.06); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; font-size: 13px; color: var(--text); line-height: 1.5; }
+  .collapsible { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s; }
+  .collapsible:hover { border-color: var(--border-hover); }
+  .collapsible-header { padding: 20px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  .collapsible-header:hover { background: rgba(255,255,255,0.02); }
+  .collapsible-title { font-weight: 600; color: var(--text); font-size: 14px; display: flex; align-items: center; gap: 12px; }
+  .collapsible-body { overflow: hidden; max-height: 0; transition: max-height 0.35s ease; }
+  .collapsible.open .collapsible-body { max-height: 5000px; }
+  .collapsible-body-inner { padding: 0 24px 24px; }
+  .collapse-icon { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text-muted); transition: transform 0.3s; flex-shrink: 0; }
+  .collapsible.open .collapse-icon { transform: rotate(180deg); }
+  .page-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  .page-table th { text-align: left; padding: 12px 16px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); border-bottom: 1px solid var(--border); font-weight: 600; }
+  .page-table td { padding: 12px 16px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: top; }
+  .page-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .page-url { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); word-break: break-all; }
+  .checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-icon { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-top: 1px; }
+  .check-icon.pass { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .check-icon.fail { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .check-icon.warn { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+  .check-text { font-size: 14px; color: var(--text); }
+  .check-text.muted { color: var(--text-secondary); }
+  .action-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 24px; margin-bottom: 12px; display: flex; gap: 20px; align-items: flex-start; transition: border-color 0.2s; }
+  .action-item:hover { border-color: var(--border-hover); }
+  .action-number { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); flex-shrink: 0; width: 36px; text-align: center; opacity: 0.5; }
+  .action-content { flex: 1; }
+  .action-title { font-weight: 600; color: var(--text); font-size: 15px; margin-bottom: 6px; }
+  .action-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+  .action-impact { margin-top: 8px; font-size: 13px; color: var(--green); font-weight: 500; }
+  .cluster { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; }
+  .cluster-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--purple); font-size: 16px; margin-bottom: 12px; }
+  .cluster-pages { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cluster-page { padding: 6px 14px; border-radius: 100px; background: var(--purple-bg); border: 1px solid var(--purple-border); font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-secondary); }
+  .cluster-page.pillar { background: rgba(167,139,250,0.15); border-color: rgba(167,139,250,0.3); color: var(--purple); font-weight: 600; }
+  .lsi-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .lsi-tag { padding: 6px 14px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 100px; font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text); }
+  .lsi-tag.integrated { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+  .lsi-tag.missing { background: var(--red-bg); border-color: var(--red-border); color: var(--red); opacity: 0.7; }
+  @media (max-width: 768px) { .header h1 { font-size: 28px; } .score-section { flex-direction: column; text-align: center; padding: 24px; gap: 24px; } .stats-grid { grid-template-columns: repeat(2, 1fr); } .sub-scores { grid-template-columns: repeat(2, 1fr); } .action-item { flex-direction: column; gap: 12px; } }
+  @media print { .tabs { display: none; } .tab-content { display: block !important; page-break-before: always; } body::before { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="container">
+    <div class="header-badge"><span class="dot"></span> SEO-audit — Webbplats</div>
+    <h1>omniwaygroup.se</h1>
+    <p class="subtitle">Omfattande analys av 12 sidor — Genererad 20 mars 2026</p>
+  </div>
+</div>
+
+<div class="container" style="padding-top: 0; padding-bottom: 32px;">
+  <div class="score-section">
+    <div class="score-circle-wrap">
+      <div class="score-circle">
+        <svg viewBox="0 0 160 160">
+          <circle class="bg-ring" cx="80" cy="80" r="74"/>
+          <circle class="progress-ring" cx="80" cy="80" r="74"/>
+        </svg>
+        <span class="score-number">46</span>
+        <span class="score-grade">D</span>
+        <span class="score-label">SEO-hälsa</span>
+      </div>
+    </div>
+    <div class="score-details">
+      <h2>Grundläggande SEO-element saknas på de flesta sidor</h2>
+      <p>Sajten har en logisk grundstruktur, bra URL-mönster och HTTPS, men saknar fundamentala SEO-element på nästan samtliga sidor. Bristfälliga title-taggar, avsaknad av metabeskrivningar, tunnt innehåll på nyckelsidor och noll strukturerad data gör att sajten har begränsad chans att ranka för era målnyckelord. Den goda nyheten: de flesta problem är enkla att åtgärda och kan ge snabb förbättring.</p>
+      <div class="sub-scores">
+        <div class="sub-score">
+          <div class="sub-score-label">Tekniskt</div>
+          <div class="sub-score-value" style="color: var(--orange)">48</div>
+          <div class="sub-score-bar"><div class="sub-score-bar-fill" style="width:48%; background: var(--orange)"></div></div>
+        </div>
+        <div class="sub-score">
+          <div class="sub-score-label">Innehåll</div>
+          <div class="sub-score-value" style="color: var(--orange)">40</div>
+          <div class="sub-score-bar"><div class="sub-score-bar-fill" style="width:40%; background: var(--orange)"></div></div>
+        </div>
+        <div class="sub-score">
+          <div class="sub-score-label">Arkitektur</div>
+          <div class="sub-score-value" style="color: var(--yellow)">65</div>
+          <div class="sub-score-bar"><div class="sub-score-bar-fill" style="width:65%; background: var(--yellow)"></div></div>
+        </div>
+        <div class="sub-score">
+          <div class="sub-score-label">Korssida</div>
+          <div class="sub-score-value" style="color: var(--orange)">40</div>
+          <div class="sub-score-bar"><div class="sub-score-bar-fill" style="width:40%; background: var(--orange)"></div></div>
+        </div>
+        <div class="sub-score">
+          <div class="sub-score-label">Social &amp; Schema</div>
+          <div class="sub-score-value" style="color: var(--red)">15</div>
+          <div class="sub-score-bar"><div class="sub-score-bar-fill" style="width:15%; background: var(--red)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('executive')">Sammanfattning</button>
+    <button class="tab-btn" onclick="switchTab('pages')">Sidanalys <span class="tab-count">12</span></button>
+    <button class="tab-btn" onclick="switchTab('sitewide')">Sajt-problem <span class="tab-count">9</span></button>
+    <button class="tab-btn" onclick="switchTab('technical')">Tekniskt</button>
+    <button class="tab-btn" onclick="switchTab('content')">Innehållsstrategi</button>
+    <button class="tab-btn" onclick="switchTab('linking')">Intern länkning</button>
+    <button class="tab-btn" onclick="switchTab('actions')">Handlingsplan</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 1: EXECUTIVE SUMMARY ==================== -->
+<div id="tab-executive" class="tab-content active">
+<div class="container">
+  <div class="section-title">Sammanfattning</div>
+  <div class="section-subtitle">Översikt av omniwaygroup.se:s SEO-hälsa och topprioriteter</div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">Sidor granskade</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--red)">4</div><div class="stat-label">Kritiska problem</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--orange)">4</div><div class="stat-label">Hög prioritet</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--yellow)">3</div><div class="stat-label">Varningar</div></div>
+    <div class="stat-card"><div class="stat-value">~180</div><div class="stat-label">Snitt ordantal</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--red)">0%</div><div class="stat-label">Schema-täckning</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom: 24px;">
+    <div class="card-title" style="margin-bottom: 16px;">Nyckelresultat</div>
+    <div style="color: var(--text-secondary); font-size: 15px; line-height: 1.8;">
+      Sajten har SEO-brister som begränsar dess förmåga att ranka för era målnyckelord. 8 av 12 sidor har under 200 ord synligt innehåll (tunnt). Ingen enda sida har synlig strukturerad data (JSON-LD), Open Graph-taggar eller optimerade metabeskrivningar. Era primära målnyckelord — "lärplattform vuxenutbildning", "LMS Sverige", "digital utbildningsplattform" — förekommer ytterst sällan i title-taggar, H1-rubriker eller brödtext. Segmentsidorna (Gymnasial, YH, SFI, Företag) använder nästan identiska mallar med minimal unik text. Title-taggar följer det generiska mönstret "Sidnamn - omniwaygroup" utan nyckelord. Bloggen fokuserar starkt på AI (6 av 11 artiklar) och missar bredare utbildningsnyckelord som era beslutsfattare söker på.
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; margin-top: 32px;">Topp 3 prioriteter</div>
+  <div class="section-subtitle">De åtgärder som ger störst effekt omedelbart</div>
+
+  <div class="action-item">
+    <div class="action-number">1</div>
+    <div class="action-content">
+      <div class="action-title">Skriv unika title-taggar och metabeskrivningar för samtliga sidor</div>
+      <div class="action-desc">Samtliga sidor har generiska titles i formatet "Sidnamn - omniwaygroup". Title-taggarna bör inkludera målnyckelord och vara max 60 tecken. Exempel: "Lärplattform för vuxenutbildning | Omniway" istället för "Plattform - omniwaygroup". Lägg till unika metabeskrivningar (150–160 tecken) med CTA och nyckelord för varje sida.</div>
+      <div class="action-impact">Förväntat resultat: Avsevärt bättre CTR i sökresultat och förbättrad indexering</div>
+    </div>
+    <span class="badge badge-critical">Kritiskt</span>
+  </div>
+
+  <div class="action-item">
+    <div class="action-number">2</div>
+    <div class="action-content">
+      <div class="action-title">Expandera segmentsidorna med unikt, nyckelordsfokuserat innehåll</div>
+      <div class="action-desc">Sidorna för Gymnasial vuxenutbildning, Yrkeshögskola, SFI och Företag har ~100–120 ord unik text och använder nästan identiska mallar. Varje sida bör ha minst 600–800 ord unikt innehåll som adresserar segmentets specifika behov, utmaningar och hur Omniway löser dem. Inkludera kundcitat, statistik och jämförelser med alternativ som Moodle/Canvas.</div>
+      <div class="action-impact">Förväntat resultat: Möjlighet att ranka för segmentspecifika long-tail söktermer</div>
+    </div>
+    <span class="badge badge-critical">Kritiskt</span>
+  </div>
+
+  <div class="action-item">
+    <div class="action-number">3</div>
+    <div class="action-content">
+      <div class="action-title">Implementera strukturerad data och Open Graph-taggar</div>
+      <div class="action-desc">Ingen sida har JSON-LD schema eller OG-taggar. Implementera Organization-schema på startsidan, Article på blogginlägg, FAQPage på segmentsidor och LocalBusiness på kontaktsidan. Lägg till OG-taggar för bättre visning vid delningar på LinkedIn och sociala medier.</div>
+      <div class="action-impact">Förväntat resultat: Rich snippets i sökresultat och professionell visning vid delning</div>
+    </div>
+    <span class="badge badge-high">Hög</span>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 2: PAGE BREAKDOWN ==================== -->
+<div id="tab-pages" class="tab-content">
+<div class="container">
+  <div class="section-title">Sidanalys</div>
+  <div class="section-subtitle">Individuella granskningsresultat per sida</div>
+
+  <div class="card" style="overflow-x: auto; padding: 0;">
+    <table class="page-table">
+      <thead><tr><th>Sida</th><th>Title-tagg</th><th>Ord</th><th>H1</th><th>Meta</th><th>Schema</th><th>Problem</th></tr></thead>
+      <tbody>
+        <tr><td><span class="page-url">/</span></td><td>Det som räknas - lärandet.</td><td>~300</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>3</td></tr>
+        <tr><td><span class="page-url">/plattform/</span></td><td>Plattform - omniwaygroup</td><td>~250</td><td><span class="badge badge-warning">H3</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>4</td></tr>
+        <tr><td><span class="page-url">/utbildningssegment/</span></td><td>Utbildningssegment - omniwaygroup</td><td>~80</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/case/</span></td><td>Case - omniwaygroup</td><td>~150</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/om-oss/</span></td><td>Om Omniway - omniwaygroup</td><td>~400</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/kontakt/</span></td><td>Kontakt - omniwaygroup</td><td>~80</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/nyheter/</span></td><td>Nyheter - omniwaygroup</td><td>~200</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/utbildningssegment/gymnasial-vuxenutbildning</span></td><td>Gymnasial vuxenutbildning - omniwaygroup</td><td>~120</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/utbildningssegment/yrkeshogskola</span></td><td>Yrkeshögskola - omniwaygroup</td><td>~120</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/utbildningssegment/sfi</span></td><td>SFI - omniwaygroup</td><td>~120</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/utbildningssegment/foretag/</span></td><td>Företag - omniwaygroup</td><td>~120</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>2</td></tr>
+        <tr><td><span class="page-url">/gy25-pa-infart...</span></td><td>GY25 på infart: Så kan skolor...</td><td>~800</td><td><span class="badge badge-pass">OK</span></td><td><span class="badge badge-fail">Saknas</span></td><td><span class="badge badge-fail">Saknas</span></td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top: 24px;">
+
+  <div class="collapsible">
+    <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+      <span class="collapsible-title"><span class="page-url">/</span> (Startsidan) <span class="badge badge-high">3 problem</span></span>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="collapsible-body"><div class="collapsible-body-inner">
+      <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>Title-tagg saknar nyckelord</h4><p>Nuvarande: "Det som räknas - lärandet." — poetiskt men ger minimalt SEO-värde. Inkluderar inte "lärplattform", "vuxenutbildning" eller "LMS".</p><div class="finding-rec">Ändra till: "Lärplattform för vuxenutbildning i Sverige | Omniway" (54 tecken)</div></div><span class="badge badge-high">Hög</span></div>
+      <div class="finding"><div class="finding-status fail"></div><div class="finding-content"><h4>Metabeskrivning saknas</h4><p>Ingen meta description-tagg hittades. Google genererar automatiskt utdrag, ofta med dåligt resultat.</p><div class="finding-rec">Lägg till: "Omniway är Sveriges lärplattform för vuxenutbildning. Betygshantering, kursadministration och AI-verktyg i en helhet. Boka demo idag." (146 tecken)</div></div><span class="badge badge-high">Hög</span></div>
+      <div class="finding"><div class="finding-status fail"></div><div class="finding-content"><h4>Ingen strukturerad data</h4><p>Ingen JSON-LD eller schema.org-markup hittades. Startsidan bör ha Organization-schema och WebSite-schema med SearchAction.</p><div class="finding-rec">Implementera Organization, WebSite och eventuellt SoftwareApplication schema.</div></div><span class="badge badge-medium">Medel</span></div>
+    </div></div>
+  </div>
+
+  <div class="collapsible">
+    <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+      <span class="collapsible-title"><span class="page-url">/plattform/</span> <span class="badge badge-high">4 problem</span></span>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="collapsible-body"><div class="collapsible-body-inner">
+      <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>H1-tagg saknas — H3 används som huvudrubrik</h4><p>Sidans visuella huvudrubrik "Omniway Lärplattform gör det enkelt..." är en H3, inte en H1. Google förväntar sig exakt en H1 per sida.</p><div class="finding-rec">Ändra till H1 och inkludera "lärplattform vuxenutbildning" i rubriken.</div></div><span class="badge badge-high">Hög</span></div>
+      <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>Title-tagg "Plattform - omniwaygroup" saknar nyckelord</h4><p>Den generiska titeln missar möjligheten att ranka för "lärplattform" eller "LMS".</p><div class="finding-rec">Ändra till: "Omniway Lärplattform — Komplett LMS för vuxenutbildning" (55 tecken)</div></div><span class="badge badge-high">Hög</span></div>
+      <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>Numreringen av fokusområden stämmer inte</h4><p>"1. Administrativt stöd", "3. Pedagogiskt stöd", "2. Ekonomiskt stöd", "4. Ledningsstöd" — numreringen är blandad och beskrivningarna under punkt 2 och 3 verkar vara förväxlade.</p><div class="finding-rec">Korrigera numrering och säkerställ att rätt beskrivning hör till rätt rubrik.</div></div><span class="badge badge-medium">Medel</span></div>
+      <div class="finding"><div class="finding-status fail"></div><div class="finding-content"><h4>Metabeskrivning saknas</h4><p>Ingen meta description hittad.</p></div><span class="badge badge-high">Hög</span></div>
+    </div></div>
+  </div>
+
+  <div class="collapsible">
+    <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+      <span class="collapsible-title"><span class="page-url">/utbildningssegment/*</span> (4 segmentsidor) <span class="badge badge-critical">Tunnt innehåll</span></span>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="collapsible-body"><div class="collapsible-body-inner">
+      <div class="finding"><div class="finding-status fail"></div><div class="finding-content"><h4>Nästan identisk mall på alla 4 segmentsidor</h4><p>Gymnasial, YH, SFI och Företag-sidorna delar samma layout med ~100–120 ord unik text vardera. De tre features-punkterna varierar marginellt, men resten (AI-stöd, provsalshantering, partnerlogotyper) är identisk. Rubriken "Våra partners inom yrkeshögskola" visas på ALLA sidor — även SFI och Företag.</p><div class="finding-rec">Varje segment behöver 600+ ord unikt innehåll: specifika utmaningar, funktioner, kundberättelser, FAQ, och jämförelser. Fixa rubriken "Våra partners" så den matchar segmentet.</div></div><span class="badge badge-critical">Kritiskt</span></div>
+      <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>Generiska titles utan nyckelord</h4><p>"Gymnasial vuxenutbildning - omniwaygroup" inkluderar segmentnamnet men inte "lärplattform" eller "LMS".</p><div class="finding-rec">Exempel: "Lärplattform för gymnasial vuxenutbildning | Komvux LMS | Omniway"</div></div><span class="badge badge-high">Hög</span></div>
+    </div></div>
+  </div>
+
+  <div class="collapsible">
+    <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+      <span class="collapsible-title"><span class="page-url">/gy25-pa-infart...</span> <span class="badge badge-low">1 problem</span></span>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="collapsible-body"><div class="collapsible-body-inner">
+      <div class="finding"><div class="finding-status pass"></div><div class="finding-content"><h4>Bästa sidan i auditen — bra innehållsdjup</h4><p>~800 ord, tydlig struktur med H2/H3, intern länkning till /plattform/ och /kontakt/, aktuellt ämne (GY25-reformen), specifika lösningar. Detta är mallen för hur alla era sidor borde se ut.</p><div class="finding-rec">Lägg till metabeskrivning, schema (Article), och mer intern länkning till segmentsidor.</div></div><span class="badge badge-low">Låg</span></div>
+    </div></div>
+  </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 3: SITE-WIDE ISSUES ==================== -->
+<div id="tab-sitewide" class="tab-content">
+<div class="container">
+  <div class="section-title">Sajt-övergripande problem</div>
+  <div class="section-subtitle">Problem som påverkar hela sajten</div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 16px;">Duplicerat innehåll &amp; kannibalisering</div>
+    <div class="finding"><div class="finding-status fail"></div><div class="finding-content"><h4>4 segmentsidor med nära-identiskt innehåll</h4><p>Gymnasial, YH, SFI och Företag-sidorna delar 80%+ av sitt innehåll. Google kan tolka detta som duplicerat och välja att bara indexera en av dem.</p><div class="finding-rec">Skriv unikt innehåll för varje segment — minst 600 ord specifikt för den målgruppen.</div></div><span class="badge badge-critical">Kritiskt</span></div>
+    <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>"Våra partners inom yrkeshögskola" visas på SFI- och Företags-sidor</h4><p>Alla segment-undersidor visar samma rubrik och partnerlogotyper märkta som "yrkeshögskola", oavsett segment.</p><div class="finding-rec">Anpassa partnervisningen per segment, eller använd en generisk rubrik som "Våra partners".</div></div><span class="badge badge-medium">Medel</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 16px;">Saknade meta-element</div>
+    <div class="finding"><div class="finding-status fail"></div><div class="finding-content"><h4>0 av 12 sidor har optimerade metabeskrivningar</h4><p>Ingen enda sida har en synlig, optimerad meta description-tagg. Google genererar automatiskt utdrag, vilka sällan är optimala.</p><div class="finding-rec">Skriv unika metabeskrivningar (150–160 tecken) för samtliga sidor med nyckelord och CTA.</div></div><span class="badge badge-critical">Kritiskt</span></div>
+    <div class="finding"><div class="finding-status fail"></div><div class="finding-content"><h4>Inga Open Graph-taggar eller Twitter Cards</h4><p>Ingen sida har synliga OG-taggar. Delningar på LinkedIn, Facebook eller Twitter visar oprediktabla utdrag.</p><div class="finding-rec">Lägg till og:title, og:description, og:image och og:url på varje sida.</div></div><span class="badge badge-high">Hög</span></div>
+    <div class="finding"><div class="finding-status fail"></div><div class="finding-content"><h4>Ingen strukturerad data på hela sajten</h4><p>Noll JSON-LD eller microdata hittades. Ingen sida kan visa rich snippets i sökresultat.</p><div class="finding-rec">Implementera minst: Organization (startsida), WebSite+SearchAction, Article (blogginlägg), FAQPage (segmentsidor), LocalBusiness (kontakt).</div></div><span class="badge badge-critical">Kritiskt</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 16px;">Title-tagg-problem</div>
+    <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>10 av 12 sidor har generiska titles utan nyckelord</h4><p>Mönstret "Sidnamn - omniwaygroup" saknar nyckelord och ger dålig CTR. "omniwaygroup" som varumärke i title bör vara sekundärt — nyckelord först.</p><div class="finding-rec">Mönster: "[Nyckelord] — [Nytta/USP] | Omniway"</div></div><span class="badge badge-high">Hög</span></div>
+    <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>Startsidans title "Det som räknas - lärandet." saknar nyckelord</h4><p>Poetisk men icke-sökbar. Inkluderar varken "lärplattform", "vuxenutbildning" eller "LMS Sverige".</p><div class="finding-rec">Ändra till: "Lärplattform för vuxenutbildning i Sverige | Omniway"</div></div><span class="badge badge-high">Hög</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 16px;">Konsistens-problem</div>
+    <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>/plattform/ saknar H1-tagg</h4><p>Huvudrubriken är en H3 istället för H1. En av de viktigaste sidorna för er SEO saknar korrekt rubrik-hierarki.</p><div class="finding-rec">Ändra till H1-tagg.</div></div><span class="badge badge-high">Hög</span></div>
+    <div class="finding"><div class="finding-status warning"></div><div class="finding-content"><h4>Förväxlad numrering av fokusområden på /plattform/</h4><p>Ordningen 1-3-2-4 och beskrivningarna under "Ekonomiskt stöd" och "Pedagogiskt stöd" verkar vara förväxlade.</p><div class="finding-rec">Korrigera numrering och beskrivningar.</div></div><span class="badge badge-medium">Medel</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 4: TECHNICAL ==================== -->
+<div id="tab-technical" class="tab-content">
+<div class="container">
+  <div class="section-title">Teknisk SEO</div>
+  <div class="section-subtitle">Infrastruktur och teknisk implementering</div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 20px;">Implementeringschecklista</div>
+    <div class="checklist-item"><div class="check-icon pass">&#10003;</div><div class="check-text">HTTPS aktiverat på samtliga sidor</div></div>
+    <div class="checklist-item"><div class="check-icon pass">&#10003;</div><div class="check-text">WordPress-baserad sajt (Bricks Builder)</div></div>
+    <div class="checklist-item"><div class="check-icon pass">&#10003;</div><div class="check-text">Logisk URL-struktur med svenska slugs</div></div>
+    <div class="checklist-item"><div class="check-icon pass">&#10003;</div><div class="check-text">Skip-to-content-länkar implementerade (tillgänglighet)</div></div>
+    <div class="checklist-item"><div class="check-icon pass">&#10003;</div><div class="check-text">Nyhetsbrev-formulär på de flesta sidor</div></div>
+    <div class="checklist-item"><div class="check-icon warn">!</div><div class="check-text muted">Viewport meta troligen satt (WordPress standard) men ej verifierbar utan fullständig HTML</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Inga metabeskrivningar på någon sida</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Ingen strukturerad data (JSON-LD) på någon sida</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Inga Open Graph-taggar</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Inga Twitter Card-taggar</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Bilder använder SVG-placeholders (lazy load) men alt-text saknas på de flesta</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">robots.txt och sitemap.xml kunde ej verifieras</div></div>
+    <div class="checklist-item"><div class="check-icon warn">!</div><div class="check-text muted">Canonical-taggar ej synliga i extraherad HTML — bör verifieras</div></div>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; margin-top: 32px;">Rekommenderad schema-strategi</div>
+  <div class="section-subtitle">Strukturerad data per sidtyp</div>
+  <div class="card" style="overflow-x: auto; padding: 0;">
+    <table class="page-table">
+      <thead><tr><th>Sidtyp</th><th>Nuvarande schema</th><th>Rekommenderat</th></tr></thead>
+      <tbody>
+        <tr><td>Startsida</td><td><span class="badge badge-fail">Saknas</span></td><td>Organization + WebSite + SearchAction</td></tr>
+        <tr><td>Plattform</td><td><span class="badge badge-fail">Saknas</span></td><td>SoftwareApplication + FAQPage</td></tr>
+        <tr><td>Segmentsidor</td><td><span class="badge badge-fail">Saknas</span></td><td>FAQPage + BreadcrumbList</td></tr>
+        <tr><td>Case-sidor</td><td><span class="badge badge-fail">Saknas</span></td><td>Article + Review</td></tr>
+        <tr><td>Blogginlägg</td><td><span class="badge badge-fail">Saknas</span></td><td>Article + BreadcrumbList</td></tr>
+        <tr><td>Kontakt</td><td><span class="badge badge-fail">Saknas</span></td><td>LocalBusiness + ContactPage</td></tr>
+        <tr><td>Om oss</td><td><span class="badge badge-fail">Saknas</span></td><td>Organization + AboutPage</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 5: CONTENT STRATEGY ==================== -->
+<div id="tab-content" class="tab-content">
+<div class="container">
+  <div class="section-title">Innehållsstrategi</div>
+  <div class="section-subtitle">Nyckelordsanalys, LSI-täckning och rekommenderade innehållskluster</div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value" style="color:var(--red)">8</div><div class="stat-label">Tunna sidor (&lt;200 ord)</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--green)">2</div><div class="stat-label">Starka sidor (&gt;500 ord)</div></div>
+    <div class="stat-card"><div class="stat-value">~2 200</div><div class="stat-label">Totalt ordantal</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--red)">12</div><div class="stat-label">Saknade metabesk.</div></div>
+  </div>
+
+  <div class="section-title" style="font-size: 18px;">Nyckelordskarta</div>
+  <div class="section-subtitle">Målnyckelord per sida och kannibaliserings-risk</div>
+  <div class="card" style="overflow-x: auto; padding: 0;">
+    <table class="page-table">
+      <thead><tr><th>Sida</th><th>Troligt målnyckelord</th><th>I title?</th><th>I H1?</th><th>I första 100 ord?</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td><span class="page-url">/</span></td><td>lärplattform</td><td><span class="badge badge-fail">Nej</span></td><td><span class="badge badge-fail">Nej</span></td><td><span class="badge badge-warning">Delvis</span></td><td><span class="badge badge-warning">Medel</span></td></tr>
+        <tr><td><span class="page-url">/plattform/</span></td><td>lärplattform</td><td><span class="badge badge-fail">Nej</span></td><td><span class="badge badge-warning">H3</span></td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-critical">Hög — kannibal med /</span></td></tr>
+        <tr><td><span class="page-url">/utbildningssegment/</span></td><td>utbildningssegment</td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-fail">Nej</span></td><td><span class="badge badge-fail">Nej</span></td><td><span class="badge badge-low">Låg</span></td></tr>
+        <tr><td><span class="page-url">/utb.../gymnasial</span></td><td>gymnasial vuxenutbildning</td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-low">Låg</span></td></tr>
+        <tr><td><span class="page-url">/utb.../yrkeshogskola</span></td><td>yrkeshögskola</td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-low">Låg</span></td></tr>
+        <tr><td><span class="page-url">/utb.../sfi</span></td><td>SFI lärplattform</td><td><span class="badge badge-warning">Delvis</span></td><td><span class="badge badge-warning">Delvis</span></td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-low">Låg</span></td></tr>
+        <tr><td><span class="page-url">/utb.../foretag</span></td><td>företagsutbildning</td><td><span class="badge badge-warning">Delvis</span></td><td><span class="badge badge-warning">Delvis</span></td><td><span class="badge badge-pass">Ja</span></td><td><span class="badge badge-low">Låg</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; margin-top: 32px;">LSI-nyckelord — Täckning</div>
+  <div class="section-subtitle">Grönt = finns på sajten | Rött = saknas helt — bör läggas till</div>
+  <div class="lsi-cloud">
+    <span class="lsi-tag integrated">lärplattform</span>
+    <span class="lsi-tag integrated">distansundervisning</span>
+    <span class="lsi-tag integrated">betygshantering</span>
+    <span class="lsi-tag integrated">närvarohantering</span>
+    <span class="lsi-tag integrated">AI-verktyg</span>
+    <span class="lsi-tag integrated">onboarding</span>
+    <span class="lsi-tag integrated">GY25</span>
+    <span class="lsi-tag integrated">ämnesbaserat</span>
+    <span class="lsi-tag integrated">Skolverket</span>
+    <span class="lsi-tag integrated">plagiatgranskning</span>
+    <span class="lsi-tag missing">kursadministration</span>
+    <span class="lsi-tag missing">utbildningsadministration</span>
+    <span class="lsi-tag missing">LMS</span>
+    <span class="lsi-tag missing">GDPR utbildning</span>
+    <span class="lsi-tag missing">informationssäkerhet</span>
+    <span class="lsi-tag missing">integrationslösningar</span>
+    <span class="lsi-tag missing">SCORM</span>
+    <span class="lsi-tag missing">automatisera administrativa flöden</span>
+    <span class="lsi-tag missing">digitalisering vuxenutbildning</span>
+    <span class="lsi-tag missing">verksamhetsutveckling</span>
+    <span class="lsi-tag missing">regelefterlevnad</span>
+    <span class="lsi-tag missing">CSN-rapportering</span>
+    <span class="lsi-tag missing">e-learning</span>
+    <span class="lsi-tag missing">blended learning</span>
+    <span class="lsi-tag missing">API-integration</span>
+    <span class="lsi-tag missing">elevuppföljning</span>
+    <span class="lsi-tag missing">studie- och yrkesvägledning</span>
+    <span class="lsi-tag missing">kvalitetsarbete</span>
+    <span class="lsi-tag missing">MYH-rapportering</span>
+    <span class="lsi-tag missing">individuell studieplan</span>
+    <span class="lsi-tag missing">molnbaserad lärplattform</span>
+    <span class="lsi-tag missing">användarvänlig</span>
+    <span class="lsi-tag missing">pris lärplattform</span>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; margin-top: 32px;">Rekommenderade innehållskluster</div>
+  <div class="section-subtitle">Gruppera sidor i pillar/cluster-struktur</div>
+
+  <div class="cluster">
+    <div class="cluster-title">Kluster: Lärplattform för vuxenutbildning</div>
+    <div class="cluster-pages">
+      <span class="cluster-page pillar">/plattform/ (Pillar)</span>
+      <span class="cluster-page">/utbildningssegment/gymnasial-vuxenutbildning</span>
+      <span class="cluster-page">/utbildningssegment/sfi</span>
+      <span class="cluster-page">/utbildningssegment/yrkeshogskola</span>
+      <span class="cluster-page">/utbildningssegment/foretag</span>
+    </div>
+  </div>
+  <div class="cluster">
+    <div class="cluster-title">Kluster: AI &amp; digitalisering i skolan</div>
+    <div class="cluster-pages">
+      <span class="cluster-page pillar">NY: /digitalisering-vuxenutbildning/ (Pillar — saknas)</span>
+      <span class="cluster-page">/ai-som-kollega-i-klassrummet...</span>
+      <span class="cluster-page">/ai-i-skolans-tjanst...</span>
+      <span class="cluster-page">/omniway-ai-som-avlastar-larare...</span>
+      <span class="cluster-page">/ai-i-skolan-sa-kan-dall-e...</span>
+    </div>
+  </div>
+  <div class="cluster">
+    <div class="cluster-title">Kluster: GY25 &amp; regelverk</div>
+    <div class="cluster-pages">
+      <span class="cluster-page pillar">/gy25-pa-infart... (Pillar)</span>
+      <span class="cluster-page">NY: /gdpr-utbildning/ (saknas)</span>
+      <span class="cluster-page">NY: /informationssakerhet-skola/ (saknas)</span>
+      <span class="cluster-page">NY: /regelefterlevnad-vuxenutbildning/ (saknas)</span>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; margin-top: 32px;">Saknade nyckelsidor (Content gaps)</div>
+  <div class="section-subtitle">Sidor som bör skapas för att ranka på era målnyckelord</div>
+
+  <div class="action-item"><div class="action-number">1</div><div class="action-content"><div class="action-title">Skapa: "Lärplattform för vuxenutbildning — Jämförelse &amp; Guide"</div><div class="action-desc">En djupgående jämförelsesida (~2000 ord) som jämför Omniway med Moodle, Canvas, Blackboard och andra alternativ. Adresserar sökavsikten "vilken lärplattform ska vi välja?" som beslutsfattare googlar.</div><div class="action-impact">Kan ranka för: "lärplattform vuxenutbildning", "LMS Sverige", "jämför lärplattformar"</div></div><span class="badge badge-critical">Kritiskt</span></div>
+
+  <div class="action-item"><div class="action-number">2</div><div class="action-content"><div class="action-title">Skapa: "Automatisera utbildningsadministration — Komplett guide"</div><div class="action-desc">Adressera ert strategiska nyckelord direkt. Beskriv processen, vanliga flaskhalsar och hur tekniken löser dem.</div><div class="action-impact">Kan ranka för: "automatisera utbildningsadministration", "effektivisera utbildning"</div></div><span class="badge badge-high">Hög</span></div>
+
+  <div class="action-item"><div class="action-number">3</div><div class="action-content"><div class="action-title">Skapa: "GDPR och informationssäkerhet i utbildning"</div><div class="action-desc">Ert prioriterade LSI-nyckelord saknar helt representation på sajten. Skriv om hur Omniway hanterar GDPR, datalagring i Sverige, och varför det är viktigt.</div><div class="action-impact">Kan ranka för: "GDPR utbildning", "informationssäkerhet skola"</div></div><span class="badge badge-high">Hög</span></div>
+
+  <div class="action-item"><div class="action-number">4</div><div class="action-content"><div class="action-title">Skapa: "Prissättning / Så fungerar det"</div><div class="action-desc">Beslutsfattare söker prisinformation tidigt i sin research. En transparent prissida eller "Så fungerar det"-guide med paketöversikt bygger förtroende och fångar transaktionella sökningar.</div><div class="action-impact">Kan ranka för: "pris lärplattform", "LMS kostnad"</div></div><span class="badge badge-medium">Medel</span></div>
+</div>
+</div>
+
+<!-- ==================== TAB 6: INTERNAL LINKING ==================== -->
+<div id="tab-linking" class="tab-content">
+<div class="container">
+  <div class="section-title">Intern länkningsanalys</div>
+  <div class="section-subtitle">Länkfördelning och saknade kopplingar</div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value">~60</div><div class="stat-label">Totalt interna länkar</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--yellow)">2</div><div class="stat-label">Möjliga silos</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--red)">4</div><div class="stat-label">Sidor utan kontextuell länk</div></div>
+    <div class="stat-card"><div class="stat-value">5.0</div><div class="stat-label">Snitt länkar/sida</div></div>
+  </div>
+
+  <div class="section-title" style="font-size: 18px;">Länkfördelning</div>
+  <div class="card" style="overflow-x: auto; padding: 0;">
+    <table class="page-table">
+      <thead><tr><th>Sida</th><th>Inkommande</th><th>Utgående intern</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><span class="page-url">/</span></td><td>12+ (nav+footer)</td><td>15+</td><td><span class="badge badge-pass">Hub</span></td></tr>
+        <tr><td><span class="page-url">/plattform/</span></td><td>5 (nav+kontextuell)</td><td>2</td><td><span class="badge badge-warning">Få utgående</span></td></tr>
+        <tr><td><span class="page-url">/case/</span></td><td>3 (nav)</td><td>4</td><td><span class="badge badge-pass">OK</span></td></tr>
+        <tr><td><span class="page-url">/kontakt/</span></td><td>6+</td><td>0</td><td><span class="badge badge-warning">Död ände</span></td></tr>
+        <tr><td><span class="page-url">/utb.../gymnasial</span></td><td>1 (parent)</td><td>1</td><td><span class="badge badge-fail">Svagt länkad</span></td></tr>
+        <tr><td><span class="page-url">/utb.../yrkeshogskola</span></td><td>1 (parent)</td><td>1</td><td><span class="badge badge-fail">Svagt länkad</span></td></tr>
+        <tr><td><span class="page-url">/utb.../sfi</span></td><td>1 (parent)</td><td>1</td><td><span class="badge badge-fail">Svagt länkad</span></td></tr>
+        <tr><td><span class="page-url">/utb.../foretag</span></td><td>1 (parent)</td><td>1</td><td><span class="badge badge-fail">Svagt länkad</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; margin-top: 32px;">Föreslagna interna länkar</div>
+
+  <div class="action-item"><div class="action-number">1</div><div class="action-content"><div class="action-title">Länka från varje segmentsida till relevanta case</div><div class="action-desc">Gymnasial-sidan bör länka till Tierps kommun-caset. YH-sidan till Hermods YH-caset. Detta stärker både intern länkning och konvertering.</div></div><span class="badge badge-high">Hög</span></div>
+  <div class="action-item"><div class="action-number">2</div><div class="action-content"><div class="action-title">Länka blogginlägg till segmentsidor</div><div class="action-desc">GY25-artikeln nämner vuxenutbildning men länk till /utbildningssegment/gymnasial-vuxenutbildning saknas. AI-artiklarna bör länka till /plattform/.</div></div><span class="badge badge-high">Hög</span></div>
+  <div class="action-item"><div class="action-number">3</div><div class="action-content"><div class="action-title">Lägg till kontextuella länkar på /plattform/</div><div class="action-desc">Plattform-sidan nämner "registrering av elev till betygssättning och fakturering" men länkar inte till segment- eller case-sidor.</div></div><span class="badge badge-medium">Medel</span></div>
+  <div class="action-item"><div class="action-number">4</div><div class="action-content"><div class="action-title">Länka /om-oss/ till case-sidor och plattform</div><div class="action-desc">"300 000 elever i 1,2 miljoner kurser" nämns på plattformsidan men inte på om-sidan. Korsreferera nyckelfakta.</div></div><span class="badge badge-low">Låg</span></div>
+</div>
+</div>
+
+<!-- ==================== TAB 7: ACTION PLAN ==================== -->
+<div id="tab-actions" class="tab-content">
+<div class="container">
+  <div class="section-title">Prioriterad handlingsplan</div>
+  <div class="section-subtitle">Samtliga rekommendationer rankade efter effekt och insats</div>
+
+  <div class="section-title" style="font-size: 18px; color: var(--green);">Snabbvinster <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">&mdash; under 1 timme vardera</span></div>
+  <div style="margin-bottom: 24px;">
+    <div class="action-item"><div class="action-number">1</div><div class="action-content"><div class="action-title">Fixa H1-taggen på /plattform/</div><div class="action-desc">Ändra huvudrubriken från H3 till H1. Inkludera "lärplattform" i rubriken.</div><div class="action-impact">Förbättrad rubrik-hierarki på er viktigaste produktsida</div></div><span class="badge badge-high">Hög</span></div>
+    <div class="action-item"><div class="action-number">2</div><div class="action-content"><div class="action-title">Korrigera numrering av fokusområden på /plattform/</div><div class="action-desc">Ordningen är 1-3-2-4 och beskrivningarna för "Ekonomiskt stöd" och "Pedagogiskt stöd" verkar vara förväxlade.</div></div><span class="badge badge-medium">Medel</span></div>
+    <div class="action-item"><div class="action-number">3</div><div class="action-content"><div class="action-title">Anpassa "Våra partners"-rubriken per segmentsida</div><div class="action-desc">Alla sidor visar "Våra partners inom yrkeshögskola" — ändra till "Våra partners" generellt, eller segmentanpassa.</div></div><span class="badge badge-medium">Medel</span></div>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; color: var(--orange);">Hög effekt <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">&mdash; 1–4 timmar vardera</span></div>
+  <div style="margin-bottom: 24px;">
+    <div class="action-item"><div class="action-number">4</div><div class="action-content"><div class="action-title">Skriv unika title-taggar för samtliga 12 sidor</div><div class="action-desc">Inkludera primärt nyckelord nära början, max 60 tecken, brand sist. Förslag per sida:<br><br>
+      <strong>/</strong> → "Lärplattform för vuxenutbildning i Sverige | Omniway"<br>
+      <strong>/plattform/</strong> → "Omniway Lärplattform — Komplett LMS för vuxenutbildning"<br>
+      <strong>/utbildningssegment/</strong> → "Utbildningssegment — Lärplattform för komvux, YH, SFI &amp; företag"<br>
+      <strong>/case/</strong> → "Kundcase — Så använder skolor Omniways lärplattform"<br>
+      <strong>/om-oss/</strong> → "Om Omniway — Lärplattform för vuxenutbildning sedan 2012"<br>
+      <strong>/kontakt/</strong> → "Boka demo — Omniway lärplattform för vuxenutbildning"<br>
+      <strong>/nyheter/</strong> → "Nyheter om lärplattform &amp; digital utbildning | Omniway"<br>
+      <strong>/utb.../gymnasial</strong> → "Lärplattform för gymnasial vuxenutbildning | Omniway"<br>
+      <strong>/utb.../yrkeshogskola</strong> → "LMS för yrkeshögskola — Automatisk MYH-rapportering | Omniway"<br>
+      <strong>/utb.../sfi</strong> → "Lärplattform för SFI-undervisning | Omniway"<br>
+      <strong>/utb.../foretag</strong> → "Lärplattform för företagsutbildning | Omniway"</div></div><span class="badge badge-critical">Kritiskt</span></div>
+    <div class="action-item"><div class="action-number">5</div><div class="action-content"><div class="action-title">Skriv metabeskrivningar för samtliga 12 sidor</div><div class="action-desc">150–160 tecken, inkludera målnyckelord, CTA, och unik nytta per sida.</div></div><span class="badge badge-critical">Kritiskt</span></div>
+    <div class="action-item"><div class="action-number">6</div><div class="action-content"><div class="action-title">Implementera JSON-LD schema på samtliga sidor</div><div class="action-desc">Organization + WebSite på startsidan. Article på blogginlägg. FAQPage på segmentsidor. LocalBusiness på kontakt.</div></div><span class="badge badge-high">Hög</span></div>
+    <div class="action-item"><div class="action-number">7</div><div class="action-content"><div class="action-title">Lägg till Open Graph-taggar på alla sidor</div><div class="action-desc">og:title, og:description, og:image, og:url. Kan göras med Yoast SEO eller RankMath i WordPress.</div></div><span class="badge badge-high">Hög</span></div>
+    <div class="action-item"><div class="action-number">8</div><div class="action-content"><div class="action-title">Lägg till intern länkning mellan segment- och case-sidor</div><div class="action-desc">Varje segment bör länka till minst ett relevant kundcase och vice versa.</div></div><span class="badge badge-medium">Medel</span></div>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; color: var(--purple);">Strategiska initiativ <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">&mdash; löpande</span></div>
+  <div style="margin-bottom: 24px;">
+    <div class="action-item"><div class="action-number">9</div><div class="action-content"><div class="action-title">Expandera samtliga 4 segmentsidor med 600+ ord unikt innehåll</div><div class="action-desc">Varje segment behöver: specifika utmaningar, detaljerade funktionsbeskrivningar, kundcitat, FAQ-sektion, och intern länkning. Ta bort den gemensamma mallstrukturen.</div><div class="action-impact">Möjlighet att ranka för segmentspecifika long-tail-söktermer</div></div><span class="badge badge-critical">Kritiskt</span></div>
+    <div class="action-item"><div class="action-number">10</div><div class="action-content"><div class="action-title">Skapa jämförelsesida: Omniway vs Moodle vs Canvas</div><div class="action-desc">2000+ ord. Adressera beslutsfattares vanligaste fråga: "Vilken lärplattform ska vi välja?" Inkludera funktionsjämförelse, pris, support, anpassning.</div><div class="action-impact">Kan fånga transaktionella sökningar med hög konverteringspotential</div></div><span class="badge badge-critical">Kritiskt</span></div>
+    <div class="action-item"><div class="action-number">11</div><div class="action-content"><div class="action-title">Skapa GDPR- och informationssäkerhets-sida</div><div class="action-desc">Era prioriterade LSI-nyckelord "informationssäkerhet utbildning" och "GDPR utbildning" saknar helt representation. Beskriv att data lagras i Sverige, GDPR-hantering, BankID-stöd etc.</div></div><span class="badge badge-high">Hög</span></div>
+    <div class="action-item"><div class="action-number">12</div><div class="action-content"><div class="action-title">Bygg ut bloggen med nyckelords-fokuserade artiklar</div><div class="action-desc">Nuvarande blogg fokuserar starkt på AI (6 av 11 artiklar). Bredda med artiklar om kursadministration, digitalisering av utbildning, LMS-val, och regelverk. Publicera minst 2 artiklar/månad.</div><div class="action-impact">Bygger topisk auktoritet och fångar long-tail sökningar</div></div><span class="badge badge-high">Hög</span></div>
+    <div class="action-item"><div class="action-number">13</div><div class="action-content"><div class="action-title">Installera och konfigurera ett SEO-plugin (RankMath eller Yoast)</div><div class="action-desc">Hanterar automatiskt sitemap.xml, robots.txt, schema, OG-taggar, och ger SEO-vägledning per sida direkt i WordPress-editorn.</div></div><span class="badge badge-high">Hög</span></div>
+  </div>
+
+  <div class="section-title" style="font-size: 18px; margin-top: 32px;">Komplett checklista</div>
+  <div class="card">
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Skriv unika title-taggar för alla 12 sidor</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Skriv metabeskrivningar för alla 12 sidor</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Fixa H1 på /plattform/ (nu H3)</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Korrigera numrering av fokusområden på /plattform/</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Implementera JSON-LD schema</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Lägg till Open Graph- och Twitter Card-taggar</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Installera SEO-plugin (RankMath/Yoast)</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Expandera segmentsidor (600+ ord vardera)</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Anpassa "Våra partners"-rubrik per segment</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Skapa jämförelsesida: Omniway vs Moodle vs Canvas</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Skapa GDPR/informationssäkerhetssida</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Skapa guide: "Automatisera utbildningsadministration"</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Lägg till intern länkning mellan segment- och case-sidor</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Bredda blogginnehåll bortom AI-fokus</div></div>
+    <div class="checklist-item"><div class="check-icon fail">&#10007;</div><div class="check-text">Verifiera robots.txt och sitemap.xml</div></div>
+  </div>
+</div>
+</div>
+
+<div style="text-align:center; padding: 40px 24px; color: var(--text-muted); font-size: 13px;">
+  SEO Strategy Report genererad 20 mars 2026 — Baserad på HTML-analys av 12 sidor.<br>
+  Denna audit täcker ej: faktisk sidladdningstid, backlink-profil, Google Search Console-data, eller realtidsranking.
+</div>
+
+<script>
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  event.target.closest('.tab-btn').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.collapsible-header').forEach(header => {
+  header.addEventListener('click', () => { header.closest('.collapsible').classList.toggle('open'); });
+});
+</script>
+</body>
+</html>
